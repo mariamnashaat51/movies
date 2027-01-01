@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movies/core/app_routes.dart';
 import 'package:movies/core/shared_prefs_utils.dart';
-import 'package:movies/ui/screens/auth/login/login_screen.dart';
 import 'package:movies/ui/screens/onBoarding/on_boarding_screen.dart';
 
 void main() async {
@@ -22,10 +21,7 @@ class MyApp extends StatelessWidget {
       initialRoute: showOnBoarding
           ? AppRoutes.onBoardingRoutName
           : AppRoutes.loginRoutName,
-      routes: {
-        AppRoutes.onBoardingRoutName: (context) => OnBoardingScreen(),
-        AppRoutes.loginRoutName: (context) => LoginScreen(),
-      },
+      routes: {AppRoutes.onBoardingRoutName: (context) => OnBoardingScreen()},
     );
   }
 }
