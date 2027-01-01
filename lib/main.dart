@@ -23,7 +23,6 @@ class MyApp extends StatelessWidget {
           : AppRoutes.loginRoutName,
       routes: {
         AppRoutes.onBoardingRoutName: (context) => OnBoardingScreen(),
-        // AppRoutes.loginRoutName: (context) => LoginScreen(),
       },
     );
   }
