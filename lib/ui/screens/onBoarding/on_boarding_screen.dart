@@ -32,6 +32,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     return Scaffold(
       backgroundColor: AppColors.transparentColor,
       body: PageView.builder(
+        physics: NeverScrollableScrollPhysics(),
         controller: pageController,
         itemCount: pages.length,
 
@@ -95,7 +96,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                   curve: Curves.easeInOut,
                                 );
                               } else {
-                                // TODO: Navigate to Home Screen
+                                // TODO: Navigate to Login Screen
                               }
                             },
                             radius: 15,
