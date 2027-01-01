@@ -95,7 +95,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                   curve: Curves.easeInOut,
                                 );
                               } else {
-                                // Navigate to Home Screen
+                                // TODO: Navigate to Home Screen
                               }
                             },
                             radius: 15,
