@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:movies/core/app_routes.dart';
+import 'package:movies/ui/screens/onBoarding/on_boarding_screen.dart';
+
+import 'ui/screens/splash/splash_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -7,9 +11,15 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(title: 'Flutter Demo');
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      initialRoute: AppRoutes.splashRoutName,
+      routes: {
+        AppRoutes.splashRoutName: (context) => SplashScreen(),
+        AppRoutes.onBoardingRoutName: (context) => OnBoardingScreen(),
+      },
+    );
   }
 }
