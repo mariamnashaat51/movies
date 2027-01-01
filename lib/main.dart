@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movies/core/app_routes.dart';
 import 'package:movies/ui/screens/onBoarding/on_boarding_screen.dart';
+import 'package:movies/ui/screens/update-profile/update-profile_screen.dart';
 
 import 'ui/screens/splash/splash_screen.dart';
 
@@ -19,6 +20,7 @@ class MyApp extends StatelessWidget {
       routes: {
         AppRoutes.splashRoutName: (context) => SplashScreen(),
         AppRoutes.onBoardingRoutName: (context) => OnBoardingScreen(),
+        AppRoutes.updateProfileRoutName: (context) =>  UpdateProfileScreen(),
       },
     );
   }
