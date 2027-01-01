@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:movies/core/app_colors.dart';
+import 'package:movies/core/app_routes.dart';
 import 'package:movies/core/app_styles.dart';
 import 'package:movies/core/app_utils.dart';
+import 'package:movies/core/shared_prefs_utils.dart';
 import 'package:movies/model/on_boarding_model.dart';
 import 'package:movies/ui/common/widget/custom_elevated_button.dart';
 
@@ -96,7 +98,12 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                   curve: Curves.easeInOut,
                                 );
                               } else {
+                                // TODO: save onBoarding state
+                                saveOnBoardingState();
                                 // TODO: Navigate to Login Screen
+                                Navigator.of(
+                                  context,
+                                ).pushReplacementNamed(AppRoutes.loginRoutName);
                               }
                             },
                             radius: 15,
