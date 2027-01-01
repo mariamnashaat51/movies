@@ -6,6 +6,7 @@ import 'package:movies/core/app_styles.dart';
 import 'package:movies/core/app_utils.dart';
 import 'package:movies/ui/common/widget/custom_elevated_button.dart';
 import 'package:movies/ui/common/widget/custom_textField.dart';
+
 import 'forget_password_cubit.dart';
 import 'forget_password_state.dart';
 
@@ -24,15 +25,9 @@ class ForgetPasswordScreen extends StatelessWidget {
           centerTitle: true,
           leading: IconButton(
             onPressed: () => Navigator.pop(context),
-            icon: const Icon(
-              Icons.arrow_back,
-              color: AppColors.mainAppColor,
-            ),
+            icon: const Icon(Icons.arrow_back, color: AppColors.mainAppColor),
           ),
-          title: Text(
-            'Forget Password',
-            style: AppStyles.regular16MainColor,
-          ),
+          title: Text('Forget Password', style: AppStyles.regular16MainColor),
         ),
         body: BlocConsumer<ForgetPasswordCubit, ForgetPasswordState>(
           listener: (context, state) {
@@ -108,17 +103,17 @@ class ForgetPasswordScreen extends StatelessWidget {
                       verticalPadding: context.height * 0.015,
                       child: isLoading
                           ? const SizedBox(
-                        height: 24,
-                        width: 24,
-                        child: CircularProgressIndicator(
-                          color: AppColors.mainDarkColor,
-                          strokeWidth: 2.5,
-                        ),
-                      )
+                              height: 24,
+                              width: 24,
+                              child: CircularProgressIndicator(
+                                color: AppColors.mainDarkColor,
+                                strokeWidth: 2.5,
+                              ),
+                            )
                           : Text(
-                        'Verify Email',
-                        style: AppStyles.regular20MainBlack,
-                      ),
+                              'Verify Email',
+                              style: AppStyles.regular20MainBlack,
+                            ),
                     ),
                   ],
                 ),
@@ -130,3 +125,4 @@ class ForgetPasswordScreen extends StatelessWidget {
     );
   }
 }
+
