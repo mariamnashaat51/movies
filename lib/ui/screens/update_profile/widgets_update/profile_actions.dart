@@ -4,6 +4,8 @@ import 'package:movies/core/app_styles.dart';
 import 'package:movies/core/app_utils.dart';
 import 'package:movies/ui/common/widget/custom_elevated_button.dart';
 
+import '../../../../l10n/app_localizations.dart';
+
 class ProfileActions extends StatelessWidget {
   const ProfileActions({
     super.key,
@@ -17,6 +19,7 @@ class ProfileActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final height = context.height;
+    final local = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -26,12 +29,12 @@ class ProfileActions extends StatelessWidget {
           onPressed: onDelete,
           backgroundColor: AppColors.redColor,
           verticalPadding: height * 0.018,
-          child: const Text('Delete Account', style: AppStyles.regular20White),
+          child: Text(local.deleteAccount, style: AppStyles.regular20White),
         ),
         CustomElevatedButton(
           onPressed: onUpdate,
           verticalPadding: height * 0.018,
-          child: const Text('Update Data', style: AppStyles.regular20MainBlack),
+          child: Text(local.updateData, style: AppStyles.regular20MainBlack),
         ),
       ],
     );

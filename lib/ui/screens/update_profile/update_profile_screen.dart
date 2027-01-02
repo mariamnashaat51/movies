@@ -6,6 +6,7 @@ import 'package:movies/core/app_utils.dart';
 import 'package:movies/ui/screens/update_profile/widgets_update/profile_actions.dart';
 import 'package:movies/ui/screens/update_profile/widgets_update/profile_text_field.dart';
 
+import '../../../l10n/app_localizations.dart';
 import 'app_text_validators.dart';
 import 'avatar_picker_sheet.dart';
 
@@ -46,6 +47,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final height = context.height;
+    final local = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: AppColors.mainDarkColor,
@@ -53,7 +55,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         backgroundColor: AppColors.mainDarkColor,
         foregroundColor: AppColors.mainAppColor,
         centerTitle: true,
-        title: const Text('Pick Avatar', style: AppStyles.regular16MainColor),
+        title: Text(local.pickAvatar, style: AppStyles.regular16MainColor),
       ),
       body: SafeArea(
         child: Form(
@@ -80,13 +82,13 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                       ProfileTextField(
                         controller: nameController,
                         icon: Icons.person,
-                        onValidator: AppValidators.name,
+                        onValidator: (value) => AppValidators.name(value, local),
                       ),
                       ProfileTextField(
                         controller: phoneController,
                         icon: Icons.phone,
                         keyboardType: TextInputType.phone,
-                        onValidator: AppValidators.phone,
+                        onValidator: (value) => AppValidators.phone(value, local),
                       ),
                       Align(
                         alignment: Alignment.centerLeft,
@@ -94,8 +96,8 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                           onPressed: () {
                              // Navigator.pushNamed(context, AppRoutes.forgetPasswordRoutName);
                           },
-                          child: const Text(
-                            'Reset Password',
+                          child: Text(
+                            local.resetPassword,
                             style: AppStyles.regular16White,
                           ),
                         ),
