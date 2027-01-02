@@ -21,9 +21,7 @@ class MyApp extends StatelessWidget {
       initialRoute: showOnBoarding
           ? AppRoutes.onBoardingRoutName
           : AppRoutes.loginRoutName,
-      routes: {
-        AppRoutes.onBoardingRoutName: (context) => OnBoardingScreen(),
-      },
+      routes: {AppRoutes.onBoardingRoutName: (context) => OnBoardingScreen()},
     );
   }
 }
