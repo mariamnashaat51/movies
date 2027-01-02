@@ -120,6 +120,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orText => 'أو';
 
   @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
   String get loginWithGoogle => 'تسجيل الدخول بجوجل';
 
   @override
@@ -173,4 +179,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get history => 'السجل';
+
+  @override
+  String get deleteConfirm => 'هل أنت متأكد من حذف حسابك؟';
 }

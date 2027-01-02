@@ -120,6 +120,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orText => 'OR';
 
   @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
   String get loginWithGoogle => 'Login with Google';
 
   @override
@@ -173,4 +179,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get history => 'History';
+
+  @override
+  String get deleteConfirm => 'Are you sure you want to delete your account?';
 }

@@ -308,6 +308,18 @@ abstract class AppLocalizations {
   /// **'OR'**
   String get orText;
 
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
   /// No description provided for @loginWithGoogle.
   ///
   /// In en, this message translates to:
@@ -415,6 +427,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'History'**
   String get history;
+
+  /// No description provided for @deleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete your account?'**
+  String get deleteConfirm;
 }
 
 class _AppLocalizationsDelegate

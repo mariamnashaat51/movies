@@ -6,6 +6,7 @@ import 'package:movies/core/app_utils.dart';
 import 'package:movies/ui/screens/update_profile/widgets_update/profile_actions.dart';
 import 'package:movies/ui/screens/update_profile/widgets_update/profile_text_field.dart';
 
+import '../../../core/app_routes.dart';
 import '../../../l10n/app_localizations.dart';
 import 'app_text_validators.dart';
 import 'avatar_picker_sheet.dart';
@@ -42,6 +43,30 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     if (avatar != null && mounted) {
       setState(() => selectedAvatar = avatar);
     }
+  }
+  Future<void> _confirmDelete() async {
+    final local = AppLocalizations.of(context)!;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: AppColors.blackColor,
+        content: Text(local.deleteConfirm, style: AppStyles.regular16White),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(local.cancel, style: AppStyles.regular16MainColor),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(local.delete, style: AppStyles.regular16White),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !mounted) return;
+    // TODO: delete account with Firebase
   }
 
   @override
@@ -91,10 +116,10 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                         onValidator: (value) => AppValidators.phone(value, local),
                       ),
                       Align(
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: TextButton(
                           onPressed: () {
-                             // Navigator.pushNamed(context, AppRoutes.forgetPasswordRoutName);
+                            Navigator.pushNamed(context, AppRoutes.forgetPasswordRoutName);
                           },
                           child: Text(
                             local.resetPassword,
@@ -104,7 +129,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                       ),
                       const Spacer(),
                       ProfileActions(
-                        onDelete: () {},
+                        onDelete: _confirmDelete,
                         onUpdate: () {
                           if (formKey.currentState!.validate()) {
                             // TODO: update user data

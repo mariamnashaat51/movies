@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: AppRoutes.splashRoutName,
+      initialRoute: AppRoutes.onBoardingRoutName,
       routes: {
         AppRoutes.splashRoutName: (context) => const SplashScreen(),
         AppRoutes.onBoardingRoutName: (context) => const OnBoardingScreen(),

@@ -43,6 +43,8 @@
   "unexpectedError": "حدث خطأ غير متوقع. حاول مرة أخرى.",
   "search": "بحث",
   "watch": "مشاهدة",
+  "cancel": "إلغاء",
+  "delete": "حذف",
   "screenShots": "لقطات من الفيلم",
   "similar": "أفلام مشابهة",
   "summary": "القصة",
@@ -50,6 +52,7 @@
   "genres": "الأنواع",
   "editProfile": "تعديل الملف الشخصي",
   "exit": "خروج",
+  "deleteConfirm": "هل أنت متأكد من حذف حسابك؟",
   "watchList": "قائمة المشاهدة",
   "history": "السجل"
 }
