@@ -3,8 +3,10 @@ import 'package:movies/core/app_assets.dart';
 import 'package:movies/core/app_colors.dart';
 import 'package:movies/core/app_styles.dart';
 import 'package:movies/core/app_utils.dart';
-import 'package:movies/ui/common/widget/custom_elevated_button.dart';
-import '../../common/widget/custom_textField.dart';
+import 'package:movies/ui/screens/update_profile/widgets_update/profile_actions.dart';
+import 'package:movies/ui/screens/update_profile/widgets_update/profile_text_field.dart';
+
+import 'app_text_validators.dart';
 import 'avatar_picker_sheet.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
@@ -15,6 +17,7 @@ class UpdateProfileScreen extends StatefulWidget {
 }
 
 class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
+  final formKey = GlobalKey<FormState>();
   final nameController = TextEditingController(text: 'John Safwat');
   final phoneController = TextEditingController(text: '01200000000');
 
@@ -53,83 +56,65 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         title: const Text('Pick Avatar', style: AppStyles.regular16MainColor),
       ),
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: height * 0.018,
-                  children: [
-                    Center(
-                      child: GestureDetector(
-                        onTap: _pickAvatar,
-                        child: Image.asset(
-                          selectedAvatar,
-                          width: context.width * 0.35,
+        child: Form(
+          key: formKey,
+          child: CustomScrollView(
+            slivers: [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: height * 0.018,
+                    children: [
+                      Center(
+                        child: GestureDetector(
+                          onTap: _pickAvatar,
+                          child: Image.asset(
+                            selectedAvatar,
+                            width: context.width * 0.35,
+                          ),
                         ),
                       ),
-                    ),
-                    CustomTextField(
-                      controller: nameController,
-                      filled: true,
-                      fillColor: AppColors.blackColor,
-                      borderColor: AppColors.transparentColor,
-                      style: AppStyles.regular16White,
-                      prefixIcon: const Icon(
-                        Icons.person,
-                        color: AppColors.whiteColor,
+                      ProfileTextField(
+                        controller: nameController,
+                        icon: Icons.person,
+                        onValidator: AppValidators.name,
                       ),
-                    ),
-                    CustomTextField(
-                      controller: phoneController,
-                      keyboardType: TextInputType.phone,
-                      filled: true,
-                      fillColor: AppColors.blackColor,
-                      borderColor: AppColors.transparentColor,
-                      style: AppStyles.regular16White,
-                      prefixIcon: const Icon(
-                        Icons.phone,
-                        color: AppColors.whiteColor,
+                      ProfileTextField(
+                        controller: phoneController,
+                        icon: Icons.phone,
+                        keyboardType: TextInputType.phone,
+                        onValidator: AppValidators.phone,
                       ),
-                    ),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: TextButton(
-                        onPressed: () {
-                          /// going to reset password screen
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton(
+                          onPressed: () {
+                             // Navigator.pushNamed(context, AppRoutes.forgetPasswordRoutName);
+                          },
+                          child: const Text(
+                            'Reset Password',
+                            style: AppStyles.regular16White,
+                          ),
+                        ),
+                      ),
+                      const Spacer(),
+                      ProfileActions(
+                        onDelete: () {},
+                        onUpdate: () {
+                          if (formKey.currentState!.validate()) {
+                            // TODO: update user data
+                          }
                         },
-                        child: const Text(
-                          'Reset Password',
-                          style: AppStyles.regular16White,
-                        ),
                       ),
-                    ),
-                    const Spacer(),
-                    CustomElevatedButton(
-                      onPressed: () {},
-                      backgroundColor: AppColors.redColor,
-                      verticalPadding: height * 0.018,
-                      child: const Text(
-                        'Delete Account',
-                        style: AppStyles.regular20White,
-                      ),
-                    ),
-                    CustomElevatedButton(
-                      onPressed: () {},
-                      verticalPadding: height * 0.018,
-                      child: const Text(
-                        'Update Data',
-                        style: AppStyles.regular20MainBlack,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
